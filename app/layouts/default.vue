@@ -54,6 +54,10 @@ const items = computed(() => groups.value?.flatMap((group) => {
   }))]
 }))
 
+async function loginRoute() {
+  await navigateTo('/auth/github', { external: true })
+}
+
 async function deleteChat(id: string) {
   const instance = deleteModal.open()
   const result = await instance.result
@@ -153,7 +157,7 @@ defineShortcuts({
           color="neutral"
           variant="ghost"
           class="w-full"
-          @click="openInPopup('/auth/github')"
+          @click="loginRoute"
         />
       </template>
     </UDashboardSidebar>
