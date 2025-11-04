@@ -73,6 +73,14 @@ function copy(e: MouseEvent, message: UIMessage) {
   }, 2000)
 }
 
+function good(e: MouseEvent, message: UIMessage) {
+  console.log("good button clicked!");
+}
+
+function bad(e: MouseEvent, message: UIMessage) {
+  console.log("bad button clicked!");
+}
+
 onMounted(() => {
   if (data.value?.messages.length === 1) {
     chat.regenerate()
@@ -92,7 +100,12 @@ onMounted(() => {
           should-auto-scroll
           :messages="chat.messages"
           :status="chat.status"
-          :assistant="chat.status !== 'streaming' ? { actions: [{ label: 'Copy', icon: copied ? 'i-lucide-copy-check' : 'i-lucide-copy', onClick: copy }] } : { actions: [] }"
+          :assistant="chat.status !== 'streaming' ? { 
+            actions: [
+              { label: 'Copy', icon: copied ? 'i-lucide-copy-check' : 'i-lucide-copy', onClick: copy },
+              { label: 'Good', icon: 'i-lucide-thumbs-up', onClick: good },
+              { label: 'Bad', icon: 'i-lucide-thumbs-down', onClick: bad },
+            ] } : { actions: [] }"
           :spacing-offset="160"
           class="lg:pt-(--ui-header-height) pb-4 sm:pb-6"
         >
