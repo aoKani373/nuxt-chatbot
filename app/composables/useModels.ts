@@ -1,11 +1,12 @@
 export function useModels() {
   const models = [
-    'openai/gpt-5-nano',
-    'anthropic/claude-haiku-4.5',
-    'google/gemini-2.5-flash'
+    'gpt-5-nano',
+    'gpt-5-mini',
+    'gpt-5',
+    'gpt-5-pro'
   ]
 
-  const model = useCookie<string>('model', { default: () => 'openai/gpt-5-nano' })
+  const model = useCookie<string>('model', { default: () => 'gpt-5-nano' })
 
   return {
     models,

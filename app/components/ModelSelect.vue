@@ -4,7 +4,7 @@ const { model, models } = useModels()
 const items = computed(() => models.map(model => ({
   label: model,
   value: model,
-  icon: `i-simple-icons-${model.split('/')[0]}`
+  icon: "i-simple-icons-openai"
 })))
 </script>
 
@@ -12,7 +12,7 @@ const items = computed(() => models.map(model => ({
   <USelectMenu
     v-model="model"
     :items="items"
-    :icon="`i-simple-icons-${model.split('/')[0]}`"
+    :icon="`i-simple-icons-openai`"
     variant="ghost"
     value-key="value"
     class="hover:bg-default focus:bg-default data-[state=open]:bg-default"
