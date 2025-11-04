@@ -120,6 +120,10 @@ onMounted(() => {
                   v-else-if="part.type === 'tool-chart'"
                   :invocation="(part as ChartUIToolInvocation)"
                 />
+                <ToolRetrieve
+                  v-else-if="part.type === 'tool-retrieve'"
+                  :invocation="(part as RetrieveUIToolInvocation)"
+                />
               </template>
             </div>
           </template>
