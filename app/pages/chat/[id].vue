@@ -129,10 +129,6 @@ onMounted(() => {
                   v-else-if="part.type === 'tool-weather'"
                   :invocation="(part as WeatherUIToolInvocation)"
                 />
-                <ToolChart
-                  v-else-if="part.type === 'tool-chart'"
-                  :invocation="(part as ChartUIToolInvocation)"
-                />
                 <ToolRetrieve
                   v-else-if="part.type === 'tool-retrieve'"
                   :invocation="(part as RetrieveUIToolInvocation)"

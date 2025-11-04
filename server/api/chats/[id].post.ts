@@ -95,7 +95,6 @@ export default defineEventHandler(async (event) => {
         experimental_transform: smoothStream({ chunking: 'word' }),
         tools: {
           weather: weatherTool,
-          chart: chartTool,
           retrieve: retrieveTool,
         }
       })

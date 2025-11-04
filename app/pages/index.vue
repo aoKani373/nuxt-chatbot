@@ -46,8 +46,8 @@ const quickChats = [
     icon: 'i-lucide-sun'
   },
   {
-    label: 'Show me a chart of sales data',
-    icon: 'i-lucide-line-chart'
+    label: '闇夜の蛍の世界観を教えてください。',
+    icon: 'i-lucide-book-open-text'
   }
 ]
 </script>
