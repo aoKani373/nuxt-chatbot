@@ -73,12 +73,14 @@ function copy(e: MouseEvent, message: UIMessage) {
   }, 2000)
 }
 
-function good(e: MouseEvent, message: UIMessage) {
-  console.log("good button clicked!");
-}
+const opened = ref(false)
+const currentMessageId = ref<string>('')
+const currentRating = ref<'good' | 'bad'>('good')
 
-function bad(e: MouseEvent, message: UIMessage) {
-  console.log("bad button clicked!");
+function openFeedbackModal(message: UIMessage, rating: 'good' | 'bad') {
+  currentMessageId.value = message.id
+  currentRating.value = rating
+  opened.value = true
 }
 
 onMounted(() => {
@@ -100,12 +102,6 @@ onMounted(() => {
           should-auto-scroll
           :messages="chat.messages"
           :status="chat.status"
-          :assistant="chat.status !== 'streaming' ? { 
-            actions: [
-              { label: 'Copy', icon: copied ? 'i-lucide-copy-check' : 'i-lucide-copy', onClick: copy },
-              { label: 'Good', icon: 'i-lucide-thumbs-up', onClick: good },
-              { label: 'Bad', icon: 'i-lucide-thumbs-down', onClick: bad },
-            ] } : { actions: [] }"
           :spacing-offset="160"
           class="lg:pt-(--ui-header-height) pb-4 sm:pb-6"
         >
@@ -136,6 +132,37 @@ onMounted(() => {
               </template>
             </div>
           </template>
+          <template #actions="{ message }">
+            <div v-if="message.role === 'assistant' && chat.status !== 'streaming'" class="flex items-center gap-2 mt-2">
+              <UTooltip text="Copy">
+                <UButton
+                  size="xs"
+                  variant="ghost"
+                  color="neutral"
+                  :icon="copied ? 'i-lucide-copy-check' : 'i-lucide-copy'"
+                  @click="(e)=>copy(e, message)"
+                />
+              </UTooltip>
+              <UTooltip text="Good">
+                <UButton
+                  size="xs"
+                  :variant="'ghost'"
+                  :color="'neutral'"
+                  icon="i-lucide-thumbs-up"
+                  @click="openFeedbackModal(message, 'good')"
+                />
+              </UTooltip>
+              <UTooltip text="Bad">
+                <UButton
+                  size="xs"
+                  :variant="'ghost'"
+                  :color="'neutral'"
+                  icon="i-lucide-thumbs-down"
+                  @click="openFeedbackModal(message, 'bad')"
+                />
+              </UTooltip>
+            </div>
+          </template>
         </UChatMessages>
 
         <UChatPrompt
@@ -159,4 +186,10 @@ onMounted(() => {
       </UContainer>
     </template>
   </UDashboardPanel>
+
+  <FeedbackModal 
+    v-model:open="opened"
+    :messageId="currentMessageId"
+    :rating="currentRating"
+  />
 </template>
