@@ -13,6 +13,42 @@
 - [Drizzle ORM](https://orm.drizzle.team/)
 - [PostgreSQL](https://www.postgresql.org/)
 
+<details><summary>ER Diagram</summary>
+
+```mermaid
+erDiagram
+  users ||--o{ chats: ""
+  chats ||--o{ messages: ""
+  users ||--o{ feedbacks: ""
+  messages ||--|| feedbacks: ""
+
+  users {
+    string email
+    string name
+    string avatar
+    string username
+    enum provider
+    string providerId
+    timestamp createdAt
+  }
+  chats {
+    string title
+    timestamp createdAt
+  }
+  messages {
+    enum role
+    jsonb parts
+    timestamp createdAt
+  }
+  feedbacks {
+    enum rating
+    string comment
+    timestamp createdAt
+    timestamp updatedAt
+  }
+```
+</details>
+
 ## Environment variables
 
 ```
